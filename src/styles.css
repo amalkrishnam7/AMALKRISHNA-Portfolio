@@ -1,0 +1,184 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--background);
+  --color-ring: var(--accent);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.16 0.02 200);
+  --foreground: oklch(0.97 0.01 180);
+  --card: oklch(0.21 0.02 200);
+  --card-foreground: oklch(0.97 0.01 180);
+  --muted: oklch(0.26 0.02 200);
+  --muted-foreground: oklch(0.72 0.02 180);
+  --border: oklch(0.30 0.02 200 / 60%);
+  --accent: oklch(0.78 0.17 165);
+  --accent-2: oklch(0.68 0.15 170);
+}
+
+.light {
+  --background: oklch(0.99 0.005 180);
+  --foreground: oklch(0.18 0.02 200);
+  --card: oklch(0.97 0.01 180);
+  --card-foreground: oklch(0.18 0.02 200);
+  --muted: oklch(0.94 0.01 180);
+  --muted-foreground: oklch(0.42 0.02 200);
+  --border: oklch(0.85 0.02 180);
+  --accent: oklch(0.68 0.15 170);
+  --accent-2: oklch(0.58 0.14 175);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility text-grad {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grad {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+@utility name-grad {
+  background: linear-gradient(115deg, var(--accent) 0%, var(--accent-2) 40%, var(--accent) 80%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility shine-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, oklch(1 0 0 / 45%) 50%, transparent 70%);
+    transform: translateX(-120%) skewX(-20deg);
+    transition: transform 0.9s ease;
+  }
+  &:hover::before { transform: translateX(120%) skewX(-20deg); }
+}
+
+@utility glow-anim {
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+@utility portrait-float {
+  animation: portraitFloat 8s ease-in-out infinite;
+}
+
+@utility chip-float {
+  animation: chipFloat 5s ease-in-out infinite;
+  &.d1 { animation-delay: 0.6s; }
+  &.d2 { animation-delay: 1.2s; }
+}
+
+@utility skill-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  overflow: hidden;
+}
+
+@utility skill-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px color-mix(in oklab, var(--accent) 60%, transparent);
+  width: 0;
+  transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 55%), transparent);
+    transform: translateX(-100%);
+    animation: skillShimmer 2.4s ease-in-out infinite;
+  }
+}
+
+@utility rise {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@utility rise-1 { animation-delay: 0.05s; }
+@utility rise-2 { animation-delay: 0.18s; }
+@utility rise-3 { animation-delay: 0.32s; }
+@utility rise-4 { animation-delay: 0.46s; }
+@utility rise-5 { animation-delay: 0.62s; }
+@utility rise-6 { animation-delay: 0.80s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portraitFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes chipFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes skillShimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
